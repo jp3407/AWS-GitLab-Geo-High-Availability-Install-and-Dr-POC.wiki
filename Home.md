@@ -11,7 +11,7 @@
 
 ⬆️[GitLab Upgrade Process](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/GitLab-Upgrade-Process)
 
-🔙🆙[GitLab Backup Process](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Backup-Process)
+🔙🆙[GitLab Backup Process](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/GitLab-Backup-Process)
 
 ⛑️[GitLab Restore Process](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Restore-Process)
 
