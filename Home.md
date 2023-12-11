@@ -7,7 +7,7 @@
 
 ---
 
-🗺️[Migrating GitLab to AWS](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/Gitlab-migration-to-AWS)
+🗺️[Migrating GitLab on-prem to AWS EC2](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/Migrating-GitLab-onprem-to-AWS-EC2)
 
 ⬆️[GitLab Upgrade Process](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Upgrade-Process)
 
