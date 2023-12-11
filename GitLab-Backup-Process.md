@@ -1,5 +1,3 @@
-# Gitlab Backup process
-
 ---
 
 ## Overview
