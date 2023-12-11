@@ -13,7 +13,7 @@
 
 🔙🆙[GitLab Backup Process](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/GitLab-Backup-Process)
 
-⛑️[GitLab Restore Process](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Restore-Process)
+⛑️[GitLab Restore Process](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/%EF%B8%8FGitLab-Restore-Process)
 
 🛠️[GitLab Geo Install & Configuration](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Geo-install-and-configuration)
 
