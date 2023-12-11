@@ -1,4 +1,3 @@
-Click [[:hotel:]()]() to return to GitLab Home.
 
 # Gitlab restore process
 
