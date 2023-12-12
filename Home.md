@@ -19,18 +19,18 @@
 
 # GitLab DR
 
-🏗️[Configure a new secondary site](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/Configure-a-new-secondary-site)
+🏗️[Configure a new secondary site]()
 
 <details>
   <summary>🆘GitLab Geo Failover Process</summary>
 
-> [GitLab Geo Planned Failover runbook](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Geo-Planned-Failover-Runbook)
+> [GitLab Geo Planned Failover runbook]()
 > - Description: Commands to Failover GitLab Primary to secondary in a planned failover.
 
-> [GitLab Geo DR Failover runbook](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Geo-DR-Failover-Runbook)
+> [GitLab Geo DR Failover runbook]()
 > - Description: Commands to Failover GitLab Primary to secondary in a DR failover.
 
-> [GitLab Geo Failover overview](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Geo-Failover)
+> [GitLab Geo Failover overview]()
 > - Description: Describes all process for failover in more detail.
 
 </details>
@@ -47,13 +47,13 @@
 </details>
 
 
-🚒[GitLab Geo Failback Process ](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Failback-Process)
+🚒[GitLab Geo Failback Process ]()
 
 # GitLab Troubleshooting 
 
 ## GitLab tools and command reference links:
 
-🛠️💻[Gitlab Troubleshooting Documentation](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/GitLab-Troubleshooting-documentation)
+🛠️💻[Gitlab Troubleshooting Documentation]()
 
 <details>
   <summary>🔣GitLab Raketask Commands</summary>
@@ -85,11 +85,11 @@
 
 </details>
 
-💯[Verify the integrity of replicated data](https://gitlab.putnaminv.com/unixeng/documents/-/wikis/AWS/Gitlab-Documentation-Wiki/Verify-the-integrity-of-replicated-data)
+💯[Verify the integrity of replicated data]()
 
 [GitLab Geo reference documentation](https://docs.gitlab.com/ee/administration/geo/)
 
-[GitLab Architecture](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/Gitlab_HA_dr_architecture_diagram.jpg)
+[GitLab Architecture](https://raw.githubusercontent.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/main/Gitlab%20red%20HA_dr%20architecture%20diagram.jpg)
 
 
 
