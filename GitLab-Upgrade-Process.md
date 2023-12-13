@@ -1,358 +1,180 @@
-# Gitlab Documentation
-
----
-
+#
 ## Overview
+The following steps will guide you through the process of updating the version for GitLab.
 
-MkDocs is a **fast**, **simple** and **downright gorgeous** static site
-generator that's geared towards building project documentation. Documentation
-source files are written in Markdown, and configured with a single YAML
-configuration file.
+:warning: Due to background migrations, plan to pause before starting any further upgrades. All migrations must finish running before the next upgrade.
 
-### Host anywhere
+### How to access GitLab Background Migrations
+:one:  Select GitLab Admin mode.
 
-MkDocs builds completely static HTML sites that you can host on GitHub pages,
-Amazon S3, or [anywhere][deploy] else you choose.
+![GitLab Admin mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin1.gif)
 
-### Great themes available
+:two: Select GitLab Background Migrations
 
-There's a stack of good looking themes available for MkDocs. Choose between
-the built in themes: [mkdocs] and [readthedocs], select one of the 3rd
-party themes in the [MkDocs wiki], or [build your own].
+ℹ️ The following ques should = 0:
+>- Queued
 
-### Preview your site as you work
+  and
 
-The built-in dev-server allows you to preview your documentation as you're
-writing it. It will even auto-reload and refresh your browser whenever you save
-your changes.
+>- Finalizing
 
-### Easy to customize
+![GitLab Background Migrations](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_migrations.gif)
 
-Get your project documentation looking just the way you want it by customizing
-the theme.
+---
+### Pre-upgrade and post-upgrade check list
+❗ Immediately before and after the upgrade, perform the pre-upgrade and post-upgrade checks to ensure the major components of GitLab are working:
+
+ℹ️ sudo is not necessary if you are logged in as root
+
+---
+✅ Step 1, Check GitLab configuration
+
+> ℹ️ The gitlab:check Rake task runs the following Rake tasks:
+>- gitlab:gitlab_shell:check
+>- gitlab:gitaly:check
+>- gitlab:sidekiq:check
+>- gitlab:incoming_email:check
+>-, gitlab:ldap:check
+>- gitlab:app:check
+
+>> It checks that each component was set up according to the installation guide and suggest fixes for issues found. 
+>>> This command must be run from your application server and doesn’t work correctly on component servers like Gitaly.
+
+```nginx
+sudo gitlab-rake gitlab:check
+```
+  
+```nginx
+sudo gitlab-rake gitlab:check SANITIZE=true
+```
+
+```nginx
+sudo gitlab-rake gitlab:doctor:secrets
+```
+
+```nginx
+sudo gitlab-rake gitlab:artifacts:check
+```
+
+```nginx
+sudo gitlab-rake gitlab:lfs:check
+```
+
+```nginx
+sudo gitlab-rake gitlab:uploads:check
+```
 
 ---
 
-## Installation
-
-### Install with a Package Manager
-
-If you have and use a package manager (such as [apt-get], [dnf], [homebrew],
-[yum], [chocolatey], etc.) to install packages on your system, then you may
-want to search for a "MkDocs" package and, if a recent version is available,
-install it with your package manager (check your system's documentation for
-details). That's it, you're done! Skip down to [Getting Started](#getting-started).
-
-If your package manager does not have a recent "MkDocs" package, you can still
-use your package manager to install "Python" and "pip". Then you can use pip to
-[install MkDocs](#installing-mkdocs).
-
-[apt-get]: https://help.ubuntu.com/community/AptGet/Howto
-[homebrew]: https://brew.sh/
-[dnf]: http://dnf.readthedocs.io/en/latest/index.html
-[yum]: http://yum.baseurl.org/
-[chocolatey]: https://chocolatey.org/
-
-### Manual Installation
-
-In order to manually install MkDocs you'll need [Python] installed on your
-system, as well as the Python package manager, [pip]. You can check if you have
-these already installed from the command line:
-
-```bash
-$ python --version
-Python 2.7.2
-$ pip --version
-pip 1.5.2
+✅ Step 2, Confirm that encrypted database values can be decrypted:
+```nginx
+sudo gitlab-rake gitlab:doctor:secrets
 ```
+✅ Step 3, In GitLab UI, check that:
+>- ☑Users can sign in.
+>- ☑The project list is visible.
+>- ☑Project issues and merge requests are accessible.
+>- ☑Users can clone repositories from GitLab.
+>- ☑Users can push commits to GitLab.
+---
+✅ Step 4, For GitLab CI/CD, check that:
+>- ☑Runners pick up jobs.
+![GitLab Runner que](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_runner_que.gif)
+---
+ℹ Reference step 1 under (upgrade check list) on how to put GitLab in admin mode
 
-MkDocs supports Python versions 2.7, 3.4, 3.5, 3.6, 3.7 and pypy.
-
-#### Installing Python
-
-Install [Python] by downloading an installer appropriate for your system from
-[python.org] and running it.
-
-!!! Note
-
-    If you are installing Python on Windows, be sure to check the box to have
-    Python added to your PATH if the installer offers such an option (it's
-    normally off by default).
-
-    ![Add Python to PATH](img/win-py-install.png)
-
-[python.org]: https://www.python.org/downloads/
-
-#### Installing pip
-
-If you're using a recent version of Python, the Python package manager, [pip],
-is most likely installed by default. However, you may need to upgrade pip to the
-lasted version:
-
-```bash
-pip install --upgrade pip
+✅ Step 5, For Geo, run the relevant checks on the primary and each secondary:
+```nginx
+  sudo gitlab-rake gitlab:geo:check
 ```
-
-If you need to install [pip] for the first time, download [get-pip.py].
-Then run the following command to install it:
-
-```bash
-python get-pip.py
-```
-
-#### Installing MkDocs
-
-Install the `mkdocs` package using pip:
-
-```bash
-pip install mkdocs
-```
-
-You should now have the `mkdocs` command installed on your system. Run `mkdocs
---version` to check that everything worked okay.
-
-```bash
-$ mkdocs --version
-mkdocs, version 0.15.3
-```
-
-!!! Note
-    If you would like manpages installed for MkDocs, the [click-man] tool can
-    generate and install them for you. Simply run the following two commands:
-
-        pip install click-man
-        click-man --target path/to/man/pages mkdocs
-
-    See the [click-man documentation] for an explaination of why manpages are
-    not automaticaly generated and installed by pip.
-
-[click-man]: https://github.com/click-contrib/click-man
-[click-man documentation]: https://github.com/click-contrib/click-man#automatic-man-page-installation-with-setuptools-and-pip
-
-!!! Note
-    If you are using Windows, some of the above commands may not work
-    out-of-the-box.
-
-    A quick solution may be to preface every Python command with `python -m`
-    like this:
-
-        python -m pip install mkdocs
-        python -m mkdocs
-
-    For a more permanent solution, you may need to edit your `PATH` environment
-    variable to include the `Scripts` directory of your Python installation.
-    Recent versions of Python include a script to do this for you. Navigate to
-    your Python installation directory (for example `C:\Python34\`), open the
-    `Tools`, then `Scripts` folder, and run the `win_add2path.py` file by double
-    clicking on it. Alternatively, you can [download][a2p] the script and run it
-    (`python win_add2path.py`).
-
-[a2p]: https://svn.python.org/projects/python/trunk/Tools/scripts/win_add2path.py
+:warning: If in any case something goes wrong, see how to [troubleshoot]().
 
 ---
+### Upgrade Check list
+✅ Step 1, Complete the GitLab pre-upgrade check list.  
+✅ Step 2, Check the background Jobs to verify there are no jobs in que.  
+✅ Step 3, Disable Cron jobs.  
+✅ Step 4, Put GitLab in maintenance mode.  
+✅ Step 5, Stop GitLab ctl services.  
+✅ Step 6, Update the Puppet Hiera file with the new GitLab version.  
+✅ Step 7, Run Puppet on the GitLab server.  
+✅ Step 8, Confirm the new version of GitLab is installed.  
+✅ Step 9, Take the GitLab out of maintenance mode.  
+✅ Step 10, Complete the GitLab post-upgrade check list.  
 
-## Getting Started
+---
+### ✅ Step 2, Check GitLab background jobs
+>- :one: Check the background Jobs to verify there are no jobs in que
 
-Getting started is super easy.
+ℹ️ Background job que should = 0. If there are jobs qued, wait for the jobs to complete.
+![Check Background jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin_background_jobque.gif)
 
-```bash
-mkdocs new my-project
-cd my-project
+### ✅ Step 3, Disable Cron jobs
+>- :one: Verify Gitlab internal cron jobs are disabled
+![Disable GitLab internal cron jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/Enable_sidekiq_cron.gif)
+
+### ✅ Step 4, Put GitLab in maintenance mode
+>- :one: Select GitLab Admin mode.
+
+![GitLab Admin mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin1.gif)
+
+>- :two: Check the background Jobs to verify there are no jobs in que
+
+ℹ️ Background job que should = 0. If there are jobs qued, wait for the jobs to complete.
+
+![Check Background jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin_background_jobque.gif)
+
+>- :three: Enable GitLab in maintenance mode.
+  
+![GitLab Admin mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_maintenance_mode.gif)
+
+### ✅ Step 5, Stop GitLab ctl services.
+
+```nginx
+sudo gitlab-ctl stop puma
+```
+  
+```nginx
+sudo gitlab-ctl stop sidekiq
 ```
 
-Take a moment to review the initial project that has been created for you.
+### ✅ Step 6, Update the GitLab Puppet Hiera file
 
-![The initial MkDocs layout](img/initial-layout.png)
+>- :one: Change the GitLab version number.  
+![GitLab Puppet Hiera syntax example.](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_upgrade_hiera.png)
 
-There's a single configuration file named `mkdocs.yml`, and a folder named
-`docs` that will contain your documentation source files. Right now the `docs`
-folder just contains a single documentation page, named `index.md`.
-
-MkDocs comes with a built-in dev-server that lets you preview your documentation
-as you work on it. Make sure you're in the same directory as the `mkdocs.yml`
-configuration file, and then start the server by running the `mkdocs serve`
-command:
-
-```bash
-$ mkdocs serve
-INFO    -  Building documentation...
-INFO    -  Cleaning site directory
-[I 160402 15:50:43 server:271] Serving on http://127.0.0.1:8000
-[I 160402 15:50:43 handlers:58] Start watching changes
-[I 160402 15:50:43 handlers:60] Start detecting changes
+```
+gitlab::package_ensure: 15.11.6-%{hiera('gitlab::manage_upstream_edition')}.0.amazon2
 ```
 
-Open up `http://127.0.0.1:8000/` in your browser, and you'll see the default
-home page being displayed:
+### ✅ Step 7, Run Puppet on the GitLab server
+ℹ Use Puppet to push out the upgrade install.
 
-![The MkDocs live server](img/screenshot.png)
+>:one: SSH into the GitLab server you are upgrading and run
+>> `Puppet agent -t`
 
-The dev-server also supports auto-reloading, and will rebuild your documentation
-whenever anything in the configuration file, documentation directory, or theme
-directory changes.
+  >:two: Once the Puppet run completes and has no errors run:
+  >> `gitlab-ctl reconfigure`
 
-Open the `docs/index.md` document in your text editor of choice, change the
-initial heading to `MkLorum`, and save your changes. Your browser will
-auto-reload and you should see your updated documentation immediately.
+:three: Re-verify GitLab using the post-upgrade check list
 
-Now try editing the configuration file: `mkdocs.yml`. Change the
-[`site_name`][site_name] setting to `MkLorum` and save the file.
+### ✅ Step 8, Confirm the new version of GitLab is installed.
 
-```yaml
-site_name: MkLorum
+```nginx
+sudo gitlab-ctl start puma
+```
+  
+```nginx
+sudo gitlab-ctl start sidekiq
 ```
 
-Your browser should immediately reload, and you'll see your new site name take
-effect.
-
-![The site_name setting](img/site-name.png)
-
-## Adding pages
-
-Now add a second page to your documentation:
-
-```bash
-curl 'https://jaspervdj.be/lorem-markdownum/markdown.txt' > docs/about.md
+```nginx
+sudo gitlab-ctl status
 ```
 
-As our documentation site will include some navigation headers, you may want to
-edit the configuration file and add some information about the order, title, and
-nesting of each page in the navigation header by adding a [`pages`][pages]
-setting:
-
-```yaml
-site_name: MkLorum
-pages:
-    - Home: index.md
-    - About: about.md
+```nginx
+sudo gitlab-rake gitlab:env:info
 ```
 
-Save your changes and you'll now see a navigation bar with `Home` and `About`
-items on the left as well as `Search`, `Previous`, and `Next` items on the
-right.
-
-![Screenshot](img/multipage.png)
-
-Try the menu items and navigate back and forth between pages. Then click on
-`Search`. A search dialog will appear, allowing you to search for any text on
-any page. Notice that the search results include every occurrence of the search
-term on the site and links directly to the section of the page in which the
-search term appears. You get of all that with no effort or configuration on your
-part!
-
-![Screenshot](img/search.png)
-
-## Theming our documentation
-
-Now change the configuration file to alter how the documentation is displayed by
-changing the theme. Edit the `mkdocs.yml` file and add a [`theme`][theme] setting:
-
-```yaml
-site_name: MkLorum
-pages:
-    - Home: index.md
-    - About: about.md
-theme: readthedocs
-```
-
-Save your changes, and you'll see the ReadTheDocs theme being used.
-
-![Screenshot](img/readthedocs.png)
-
-## Changing the Favicon Icon
-
-By default, MkDocs uses the [MkDocs favicon] icon. To use a different icon, create
-an `img` subdirectory in your `docs_dir` and copy your custom `favicon.ico` file
-to that directory. MkDocs will automatically detect and use that file as your
-favicon icon.
-
-[MkDocs favicon]: /img/favicon.ico
-
-## Building the site
-
-That's looking good. You're ready to deploy the first pass of your `MkLorum`
-documentation. First build the documentation:
-
-```bash
-mkdocs build
-```
-
-This will create a new directory, named `site`. Take a look inside the
-directory:
-
-```bash
-$ ls site
-about  fonts  index.html  license  search.html
-css    img    js          mkdocs   sitemap.xml
-```
-
-Notice that your source documentation has been output as two HTML files named
-`index.html` and `about/index.html`. You also have various other media that's
-been copied into the `site` directory as part of the documentation theme. You
-even have a `sitemap.xml` file and `mkdocs/search_index.json`.
-
-If you're using source code control such as `git` you probably don't want to
-check your documentation builds into the repository. Add a line containing
-`site/` to your `.gitignore` file.
-
-```bash
-echo "site/" >> .gitignore
-```
-
-If you're using another source code control tool you'll want to check its
-documentation on how to ignore specific directories.
-
-After some time, files may be removed from the documentation but they will still
-reside in the `site` directory. To remove those stale files, just run `mkdocs`
-with the `--clean` switch.
-
-```bash
-mkdocs build --clean
-```
-
-## Other Commands and Options
-
-There are various other commands and options available. For a complete list of
-commands, use the `--help` flag:
-
-```bash
-mkdocs --help
-```
-
-To view a list of options available on a given command, use the `--help` flag
-with that command. For example, to get a list of all options available for the
-`build` command run the following:
-
-```bash
-mkdocs build --help
-```
-
-## Deploying
-
-The documentation site that you just built only uses static files so you'll be
-able to host it from pretty much anywhere. [GitHub project pages] and [Amazon
-S3] may be good hosting options, depending upon your needs. Upload the contents
-of the entire `site` directory to wherever you're hosting your website from and
-you're done. For specific instructions on a number of common hosts, see the
-[Deploying your Docs][deploy] page.
-
-## Getting help
-
-To get help with MkDocs, please use the [discussion group], [GitHub issues] or
-the MkDocs IRC channel `#mkdocs` on freenode.
-
-[deploy]: user-guide/deploying-your-docs/
-[mkdocs]: user-guide/styling-your-docs/#mkdocs
-[readthedocs]: user-guide/styling-your-docs/#readthedocs
-[MkDocs wiki]: https://github.com/mkdocs/mkdocs/wiki/MkDocs-Themes
-[build your own]: user-guide/custom-themes/
-[Amazon S3]: https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteHosting.html
-[get-pip.py]: https://bootstrap.pypa.io/get-pip.py
-[pages]: user-guide/configuration/#pages
-[discussion group]: https://groups.google.com/forum/#!forum/mkdocs
-[GitHub issues]: https://github.com/mkdocs/mkdocs/issues
-[GitHub project pages]: https://help.github.com/articles/creating-project-pages-manually/
-[pip]: http://pip.readthedocs.io/en/stable/installing/
-[Python]: https://www.python.org/
-[site_name]: user-guide/configuration/#site_name
-[theme]: user-guide/configuration/#theme
+✅ Step 9, Take the GitLab out of maintenance mode.  
+✅ Step 10, Complete the GitLab post-upgrade check list.
