@@ -9,7 +9,7 @@ Steps involed for Gitlab to migrate from on-prem to AWS.
 ### Summary of Gitlab environment on-prem
 
 > Summary
-> - Prod server (linvm2346) – RHEL 6.10
+> - Prod server (linvm7425) – RHEL 6.10
 > - Gitlab version = 13.6.7 -ee (db1bf74bddb)
 > - Embedded PostgreSQL 
 > - RAM = 12GB | CPU = 2
@@ -52,5 +52,5 @@ Backup GitLab on-prem, and then restore Gitlab on the new server in AWS.
            -  Steps taken to backup Gitlab on-prem [Gitlab_backup_and_restore] 
     - [Gitlab backup process] (Gitlabs documented process)
 
-[Gitlab_backup_and_restore]: https://gitlab.putnaminv.com/unixeng/documents/-/blob/master/AWS/Gitlab/Gitlab_backup_and_restore.md
+[Gitlab_backup_and_restore]: https://gitlab.test.com//documents/-/blob/master/AWS/Gitlab/Gitlab_backup_and_restore.md
 [Gitlab backup process]: https://docs.gitlab.com/ee/administration/backup_restore/backup_gitlab.html
