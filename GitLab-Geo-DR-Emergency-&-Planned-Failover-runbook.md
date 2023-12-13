@@ -1,6 +1,4 @@
 ## Overview
-Click [:hotel:](https://gitlab.test.com//documents/-/wikis/AWS/Gitlab-Documentation-Wiki "GitLab Wiki Home") to return to GitLab Home.
-
 
 The steps below are to used in a planned failover scenario.
 
