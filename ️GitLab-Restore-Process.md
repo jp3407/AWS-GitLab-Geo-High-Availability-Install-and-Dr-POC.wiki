@@ -1,6 +1,3 @@
-
-# Gitlab restore process
-
 ---
 
 ## Overview
