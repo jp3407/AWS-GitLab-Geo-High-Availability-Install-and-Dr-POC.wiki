@@ -2,6 +2,8 @@ ___
 # Gitlab Geo Prerequisites:
 ---
 
+
+
 ## Overview
 This document will provide concise instructions on how to deploy GitLab Geo for a two single-node installation using S3 for storage.
 
@@ -94,7 +96,7 @@ ___
 
 
 Example:
-![Geo Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_syntax.jpg)
+![Geo Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_syntax.jpg)
 
 ```yaml
 gitlab::gitlab_rails:
@@ -162,7 +164,7 @@ postgresql['sql_user_password'] = '<md5_hash_of_your_password>'
 gitlab_rails['db_password'] = '<your_password_here>'
 ```
 Puppet Hiera example:
-![Puppet Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/sql_user_hiers_syntax.jpg)
+![Puppet Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/sql_user_hiers_syntax.jpg)
 
 **:six:** Define a password for the database replication user. Use the username defined in /etc/gitlab/gitlab.rb under ```the postgresql['sql_replication_user']``` setting. The default value is ```gitlab_replicator```.
 > 🅰 Generate a MD5 hash of the desired password:
@@ -182,7 +184,7 @@ postgresql['sql_replication_password'] = '<md5_hash_of_your_password>'
 **:seven:** In /etc/gitlab/gitlab.rb, set the role to geo_primary_role:
 
 >> ℹ️ For puppet refer to the example:
-![Puppet Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_roles.jpg)
+![Puppet Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_roles.jpg)
 
 
 ```nginx
@@ -199,7 +201,7 @@ roles(['geo_primary_role'])
 ip route get 255.255.255.255 | awk '{print "Private address:", $NF; exit}'
 ```
 > ℹ️ For puppet refer to the example:
-![Puppet Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_md5.jpg)
+![Puppet Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_md5.jpg)
 
 >:b: Add the following lines to /etc/gitlab/gitlab.rb. Be sure to replace the IP addresses with addresses appropriate to your network configuration:
 ```nginx
@@ -224,7 +226,7 @@ Disable automatic database migrations temporarily until PostgreSQL is restarted 
 gitlab_rails['auto_migrate'] = false
 ```
 >> ℹ️ For puppet refer to the example:
-![Puppet Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlabmigrations_false.jpg)
+![Puppet Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlabmigrations_false.jpg)
 
 🔟 To apply these changes, reconfigure GitLab and restart PostgreSQL:
 ```nginx
@@ -334,7 +336,7 @@ gitlab::roles:
 #- geo_primary_role`
 ```
 
-![Puppet Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_puppet_secondary_role.jpg)
+![Puppet Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_puppet_secondary_role.jpg)
 
 
 **:eight:** To configure PostgreSQL, edit /etc/gitlab/gitlab.rb and add the following:
@@ -356,7 +358,7 @@ gitlab_rails['db_password'] = '<your_password_here>'
 ```
 
 > ℹ️ For puppet refer to the example, if necessary uncomment the secondary role and comment out the primary role
-![Puppet Hiera file example](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_syntax.jpg)
+![Puppet Hiera file example](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_syntax.jpg)
 
  :warning: Be sure to replace the IP addresses with addresses appropriate to your network configuration.
 
@@ -397,7 +399,7 @@ or
 
 > ℹ️ For puppet refer to the example, modify the field `geo_node_name` to your needs
 
-![Puppet Hiera replication slot name](https://gitlab.putnaminv.com/unixeng/documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_syntax.jpg)
+![Puppet Hiera replication slot name](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_hiera_syntax.jpg)
 
 **:three:** Execute the following command to back up and restore the database, and begin the replication.
 
