@@ -7,7 +7,7 @@ The following steps will guide you through the process of updating the version f
 ### How to access GitLab Background Migrations
 :one:  Select GitLab Admin mode.
 
-![GitLab Admin mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin1.gif)
+![GitLab Admin mode](https://raw.githubusercontent.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/main/images/RED%20How%20to%20access%20admin%20in%20the%20console.gif)
 
 :two: Select GitLab Background Migrations
 
