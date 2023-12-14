@@ -7,7 +7,7 @@ The following steps will guide you through the process of updating the version f
 ### How to access GitLab Background Migrations
 :one:  Select GitLab Admin mode.
 
-![GitLab Admin mode](https://raw.githubusercontent.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/main/images/RED%20How%20to%20access%20admin%20in%20the%20console.gif)
+![GitLab Admin mode](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/171a9c388920864c449132bc6e39b54a17a844fa/images/RED%20How%20to%20access%20admin%20in%20the%20console.gif)
 
 :two: Select GitLab Background Migrations
 
@@ -18,7 +18,7 @@ The following steps will guide you through the process of updating the version f
 
 >- Finalizing
 
-![GitLab Background Migrations](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_migrations.gif)
+![GitLab Background Migrations](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20how%20to%20access%20background%20job%20migration.gif)
 
 ---
 ### Pre-upgrade and post-upgrade check list
@@ -79,7 +79,7 @@ sudo gitlab-rake gitlab:doctor:secrets
 ---
 ✅ Step 4, For GitLab CI/CD, check that:
 >- ☑Runners pick up jobs.
-![GitLab Runner que](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_runner_que.gif)
+![GitLab Runner que](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20How%20to%20access%20gitlab%20runners.gif)
 ---
 ℹ Reference step 1 under (upgrade check list) on how to put GitLab in admin mode
 
@@ -107,26 +107,26 @@ sudo gitlab-rake gitlab:doctor:secrets
 >- :one: Check the background Jobs to verify there are no jobs in que
 
 ℹ️ Background job que should = 0. If there are jobs qued, wait for the jobs to complete.
-![Check Background jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin_background_jobque.gif)
+![Check Background jobs](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20how%20to%20access%20background%20jobs%20que.gif)
 
 ### ✅ Step 3, Disable Cron jobs
 >- :one: Verify Gitlab internal cron jobs are disabled
-![Disable GitLab internal cron jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/Enable_sidekiq_cron.gif)
+![Disable GitLab internal cron jobs](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20background%20jobs%20_%20enable%20cron%20job.gif)
 
 ### ✅ Step 4, Put GitLab in maintenance mode
 >- :one: Select GitLab Admin mode.
 
-![GitLab Admin mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin1.gif)
+![GitLab Admin mode](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20How%20to%20access%20admin%20in%20the%20console.gif)
 
 >- :two: Check the background Jobs to verify there are no jobs in que
 
 ℹ️ Background job que should = 0. If there are jobs qued, wait for the jobs to complete.
 
-![Check Background jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin_background_jobque.gif)
+![Check Background jobs](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20how%20to%20access%20background%20jobs%20que.gif)
 
 >- :three: Enable GitLab in maintenance mode.
   
-![GitLab Admin mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_maintenance_mode.gif)
+![GitLab Admin mode](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED_enable%20maintenance%20mode.gif)
 
 ### ✅ Step 5, Stop GitLab ctl services.
 
@@ -141,7 +141,7 @@ sudo gitlab-ctl stop sidekiq
 ### ✅ Step 6, Update the GitLab Puppet Hiera file
 
 >- :one: Change the GitLab version number.  
-![GitLab Puppet Hiera syntax example.](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_upgrade_hiera.png)
+![GitLab Puppet Hiera syntax example.](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/gitlab_upgrade_hiera.png)
 
 ```
 gitlab::package_ensure: 15.11.6-%{hiera('gitlab::manage_upstream_edition')}.0.amazon2
