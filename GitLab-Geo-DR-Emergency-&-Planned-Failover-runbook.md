@@ -58,20 +58,20 @@ gitlab-ctl geo promote
 ✅ Step 7. `Geo Sites` - make sure secondary is `100% verified`, 0% failures  
 
 > See example:
- ![For step 6 & 7](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/geosite_status.gif)
+ ![For step 6 & 7](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20how%20to%20access%20geo%20site%20status%20in%20the%20console.gif)
 
 ### Secondary fail over to Primary (promote to Primary)
 
 |Server Name | Sites | Physical Location |
 |------------|---------|-------------------|
 |ssv-w-gitp-i-1 | PRD - Secondary | AWS West |
-|ssv-w-gitd-i-1 | TST - Secondary |	AWS West |
+|ssv-w-gitd-i-1 | TST - Secondary | AWS West |
 
 ❗If an outage on the primary site happens, you should do everything possible to avoid a split-brain situation where writes can occur in two different GitLab instances, complicating recovery efforts. So to prepare for the failover, we must disable the primary site.
 
 ℹ️ On the Sidekiq dashboard, select Queues, and wait for all the geo queues to drop to 0 queued and 0 running jobs.
 >ℹ️ Background job que should = 0. If there are jobs qued, wait for the jobs to complete.
-![Check Background jobs](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_admin_background_jobque.gif)
+![Check Background jobs](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20how%20to%20access%20background%20jobs%20que.gif)
 
 On the secondary site:
 On the left sidebar, select Search or go to.  
