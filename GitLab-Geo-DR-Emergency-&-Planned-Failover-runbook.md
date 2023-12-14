@@ -26,14 +26,6 @@ gitlab-ctl geo promote
 ```
 
 ✅ Step 2. Update the DNS of the former primary site to point to the new primary site
-> :one: Login into [Harness](https://test.harness.io/auth/#/signin?action=signout)  
-> :two: Use the [Modify Infobox CNAME Record workflow](https://test.harness.io/ng/account/afg2tMGkRQOVwOe8t8FV1Q/cd/orgs/CloudEng/projects/Day_2_Operations/pipelines/ModifyInfoboxCnameRecord/executions?repoIdentifier=%2Fharness&connectorRef=account.Harness_SaaS_NextGen&repoName=%2Fharness&branch=master&storeType=REMOTE) workflow in harness to update the DNS for GitLAb  
-> :three: Click on Deploy and fill out the workflow variables (see example)
->> name = name of the alias/site you want to use in the west  
->> canonical = the name of the alias you are attaching to  
->> **Instructional gif pending**  
-
->>> Example: ![Harness GitLab DNS-Cname-Update-Api workflow ](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/Gitlabdns_cname_alliasupdate.gif)
 
 ✅ Step 3. Verify you can connect to the newly-promoted primary site using the URL used previously for the primary GitLab site.
 > :a: If successful, the GitLab primary site https://gitlab.test.com/ is now accessible in the west .
@@ -49,10 +41,10 @@ gitlab-ctl geo promote
 >> :one:. Geo Sites - make sure secondary is 100% replicated, 0% failures   
 >> :two:. Geo Sites - make sure secondary is 100% verified, 0% failures
 > See example:
- ![Replication status](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/geosite_status.gif)
+ ![Replication status](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED%20how%20to%20access%20geo%20site%20status%20in%20the%20console.gif)
 
 ✅ Step 1. `Enable Maintenance` mode on the **primary** site
-![Enable Maintenance mode](https://gitlab.test.com//documents/-/raw/master/AWS/Gitlab/docs/img/gitlab_maintenance_mode.gif)
+![Enable Maintenance mode](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/RED_enable%20maintenance%20mode.gif)
 
 ✅ Step 2. On the left sidebar, select **Monitoring > Background Jobs**.  
 ✅ Step 3. On the Sidekiq dashboard, select **Cron**.  
