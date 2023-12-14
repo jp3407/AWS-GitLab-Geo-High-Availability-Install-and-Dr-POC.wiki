@@ -141,7 +141,7 @@ sudo gitlab-ctl stop sidekiq
 ### ✅ Step 6, Update the GitLab Puppet Hiera file
 
 >- :one: Change the GitLab version number.  
-![GitLab Puppet Hiera syntax example.](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/blob/f45a33df1f4a3a6742be095af4c5b95cfa80979e/images/gitlab_upgrade_hiera.png)
+![GitLab Puppet Hiera syntax example.](https://raw.githubusercontent.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/main/images/gitlab_upgrade_hiera.png)
 
 ```
 gitlab::package_ensure: 15.11.6-%{hiera('gitlab::manage_upstream_edition')}.0.amazon2
