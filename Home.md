@@ -1,6 +1,6 @@
 
 ## Overview
-
+(This Wiki is a work in progress, and is actively being updated)
 >ℹ This documentation Wiki will provide concise instructions on how to deploy GitLab, upgrade GitLab, setup GitLab Geo, recover GitLab in a DR event and provide troubleshooting steps in the event there is an issue.
 
 ## 📚Guides & Processes
