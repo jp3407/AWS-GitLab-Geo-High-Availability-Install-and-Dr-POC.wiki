@@ -22,7 +22,7 @@
 🏗️[Configure a new secondary site]()
 
 <details>
-  <summary>🆘GitLab Geo Failover Process</summary>
+  <summary>🆘GitLab Geo Failover & Failback Process</summary>
 
 > [GitLab Geo Emergency DR & Planned Failover runbook](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/GitLab-Geo-DR-Emergency-&-Planned-Failover-runbook)
 > - Description: Commands to Failover GitLab Primary to secondary in a planned failover.
