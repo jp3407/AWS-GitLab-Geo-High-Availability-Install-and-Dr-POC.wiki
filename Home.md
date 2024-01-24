@@ -89,7 +89,7 @@
 
 [GitLab Geo reference documentation](https://docs.gitlab.com/ee/administration/geo/)
 
-[GitLab Architecture](https://raw.githubusercontent.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/main/Gitlab%20red%20HA_dr%20architecture%20diagram.jpg)
+:wrench: [GitLab Architecture](images/Gitlab red HA_dr architecture diagram.jpg)
 
 
 
