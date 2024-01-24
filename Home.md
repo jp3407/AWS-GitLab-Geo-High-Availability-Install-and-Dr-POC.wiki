@@ -27,10 +27,10 @@
 > [GitLab Geo Emergency DR & Planned Failover runbook](https://github.com/jp3407/AWS-GitLab-Geo-High-Availability-Install-and-Dr-POC/wiki/GitLab-Geo-DR-Emergency-&-Planned-Failover-runbook)
 > - Description: Commands to Failover GitLab Primary to secondary in a planned failover.
 
-> [GitLab Geo DR Failover runbook]()
+> [(WIP link broken)GitLab Geo DR Failover runbook]()
 > - Description: Commands to Failover GitLab Primary to secondary in a DR failover.
 
-> [GitLab Geo Failover overview]()
+> [(WIP link broken)GitLab Geo Failover overview]()
 > - Description: Describes all process for failover in more detail.
 
 </details>
@@ -47,13 +47,13 @@
 </details>
 
 
-🚒[GitLab Geo Failback Process ]()
+🚒[(WIP link broken)GitLab Geo Failback Process ]()
 
 # GitLab Troubleshooting 
 
 ## GitLab tools and command reference links:
 
-🛠️💻[Gitlab Troubleshooting Documentation]()
+🛠️💻[(WIP link broken)Gitlab Troubleshooting Documentation]()
 
 <details>
   <summary>🔣GitLab Raketask Commands</summary>
@@ -85,7 +85,7 @@
 
 </details>
 
-💯[Verify the integrity of replicated data]()
+💯[(WIP link broken)Verify the integrity of replicated data]()
 
 [GitLab Geo reference documentation](https://docs.gitlab.com/ee/administration/geo/)
 
