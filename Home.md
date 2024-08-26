@@ -47,13 +47,9 @@
 </details>
 
 
-🚒[(WIP link broken)GitLab Geo Failback Process ]()
-
 # GitLab Troubleshooting 
 
 ## GitLab tools and command reference links:
-
-🛠️💻[(WIP link broken)Gitlab Troubleshooting Documentation]()
 
 <details>
   <summary>🔣GitLab Raketask Commands</summary>
@@ -84,8 +80,6 @@
 >> [GitLab Geo Nodes API](https://docs.gitlab.com/ee/api/geo_nodes.html#retrieve-project-sync-or-verification-failures-that-occurred-on-the-current-node)
 
 </details>
-
-💯[(WIP link broken)Verify the integrity of replicated data]()
 
 [GitLab Geo reference documentation](https://docs.gitlab.com/ee/administration/geo/)
 
